@@ -1,0 +1,17 @@
+body{font-size:19px}.in{max-width:760px}.mut{font-size:17px}h3{font-size:21px}
+header.g .gora{justify-content:flex-start;gap:16px;flex-wrap:nowrap}header.g p{color:#ffe3e3}#av svg{width:72px;height:72px;display:block}
+.zak{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:16px}.zak button{padding:8px 4px;background:var(--soft);border:0}.zak [aria-current=true]{background:var(--red);color:#fff}
+#kom{padding-top:16px;font-weight:600}#kom:empty{display:none}#kom.zle{color:var(--bad)}main.in{display:grid;gap:16px;padding-block:22px 70px;align-content:start}
+main h2{font-size:30px}main .big{font-size:20px;min-height:60px;cursor:pointer}.sec{width:100%;min-height:54px;background:none;border:2px solid var(--line);border-radius:12px;color:var(--link);font-weight:600}
+textarea{font:inherit;color:inherit;width:100%;min-height:200px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:12px}input,select{font-size:19px;min-height:52px}
+.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.avs button{padding:6px;border-radius:16px;height:auto}.avs svg{width:100%;max-width:84px;display:block;margin:auto}.avs [aria-pressed=true]{border-color:var(--yel);border-width:4px}
+.trzy{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.trzy b{display:block;font:400 34px/1.1 "Yeseva One",Georgia,serif}.trzy span{color:var(--mut);font-size:16px}
+.karta{display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;width:100%;min-height:270px;padding:24px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:400}.karta strong{font:400 34px/1.2 "Yeseva One",Georgia,serif;overflow-wrap:anywhere}.karta span{font-size:20px}
+.para{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.para>div{flex:1}.para b{display:block;overflow-wrap:anywhere}.gl2{flex:none;width:50px;height:50px;border-radius:50%;padding:0;display:grid;place-items:center;border:0;background:var(--soft)}.gl2 svg{width:24px;fill:currentColor}
+.wiersz{display:grid;grid-template-columns:30px 1fr;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.wiersz .pola{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:480px){.wiersz .pola{grid-template-columns:1fr}}.wiersz input[type=checkbox]{width:26px;min-height:26px;padding:0}
+.slowa{display:flex;flex-wrap:wrap;gap:8px}.slowa button{padding:6px 14px;border-radius:22px;font-weight:500}.slowa [aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#2b1216}
+.plik{display:block;position:relative;cursor:pointer}.plik input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}.plik:focus-within{outline:3px solid var(--yel);outline-offset:2px}.foto{max-width:100%;max-height:280px;border-radius:12px;display:block;margin:auto}
+.not{display:block;width:100%;text-align:start;border-radius:12px;background:var(--soft);border:0;color:var(--ink);padding:14px 16px;font-weight:400}.not b{display:block;font-size:20px}.not span{color:var(--mut);font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* zeszyt w linie */
+.linie{min-height:52vh;line-height:34px;padding:0 12px;background:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px) local var(--bg)}
+progress{width:100%;height:14px;accent-color:var(--red)}a.big{font-size:20px}.dwag{display:grid;grid-template-columns:1fr 1fr;gap:10px}

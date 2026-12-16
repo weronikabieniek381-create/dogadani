@@ -1,0 +1,10 @@
+@font-face{font-family:Cabin;font-weight:700;src:url(cabin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:Cabin;font-weight:700;src:url(cabin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--bg:light-dark(#fff,#0f1730);--ink:light-dark(#141d3d,#f1f3fb);--mut:light-dark(#505b80,#b3bddb);--line:light-dark(#d8ddec,#33406c);--soft:light-dark(#eef1f9,#1b2648);--blue:#1b2a5c;--link:light-dark(#1b2a5c,#b9c6f5);--yel:#cf1f2e}
+h1,h2,h3,.card strong,.word strong{font-family:Cabin,"Gill Sans",sans-serif!important;font-weight:700!important}
+.big,.row.nx b{color:#fff!important}:focus-visible{outline-color:#f2b632}
+header{background:#141f47}#wall{display:block;background:linear-gradient(#141f47,#33437f 70%,#6a5f92);border:0;overflow:hidden}
+#wall svg,.fin svg{display:block;width:100%;max-width:640px;margin:auto;aspect-ratio:auto;background:none;overflow:visible}
+.fin{width:100%!important;background:linear-gradient(#141f47,#33437f 70%,#6a5f92)!important;border:0!important;border-radius:14px;overflow:hidden}
+/* pasek jak na kopercie lotniczej */
+.word,.card{position:relative;overflow:hidden;padding-bottom:40px!important}.word::after,.card::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:repeating-linear-gradient(115deg,#cf1f2e 0 18px,#fff 18px 36px,#4d6bc4 36px 54px,#fff 54px 72px)}

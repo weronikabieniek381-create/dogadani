@@ -523,6 +523,7 @@ const otworz=()=>{if(!A)return;A.hush();if(!dlg){dlg=el('dialog');dlg.id='pom';d
  if(c.po&&c.c){b.append(el('p','mut',c.ok===false?'Poprawna odpowiedź':'To zdanie'),el('p','ex',c.c));
   if(/^[\[\d]/.test(c.c)===false){let r=rozbij(c.c);if(r.length<2)r=tok(c.c).map(x=>[x,SL[K()][male(x)]]).filter(x=>x[1]);if(r.length>1)b.append(el('h3','','Słowo po słowie'),tab(r))}}
  else if(!c.info)b.append(el('p','note','Najpierw podpowiedź z zasad. Po odpowiedzi zobaczysz tu także rozbiór zdania słowo po słowie.'));
+ if(c.po&&c.c&&c.pl&&typeof MOJE!=='undefined'){const f=el('button','sec','Dodaj do moich fiszek');f.type='button';f.onclick=async()=>{const o=c.c,p=c.pl;f.disabled=true;f.textContent='Zapisuję…';try{let byla=false;await MOJE(window.KURS.kod).zmien('fiszki',l=>{byla=l.some(x=>x.j===K()&&x.o===o);return byla?l:[...l,{id:noweId(),j:K(),o,p,z:'Z lekcji',n:0,d:''}]});f.textContent=byla?'Ta fiszka już jest u ciebie':'Dodano do moich fiszek'}catch(e){f.disabled=false;f.textContent=bladZapisu(e)}};b.append(f)}
  const zn=[];if(v)zn.push(zasada(`Odmiana: ${v.n} (${v.pl})`,[v.u],v.f.map((f,j)=>[A.P[j],c.po?f.replace('|',''):'…',v.p[j]]),true));
  const ts=new Set(tok(c.po||c.info?c.c:c.q).map(male)),pas=PAS[K()].filter(x=>x[1].split(' ').some(y=>ts.has(y))).slice(0,3);
  pas.forEach((x,i)=>{const r=A.R[x[0]];zn.push(zasada(r[0],[r[1]],r[2],!v&&!i))});
@@ -540,4 +541,4 @@ const otworz=()=>{if(!A)return;A.hush();if(!dlg){dlg=el('dialog');dlg.id='pom';d
  b.append(t,a,k,el('p','mut','Otworzy się osobna karta, a lekcja poczeka w tym miejscu. Nie wpisuj tam danych osobowych. AI czasem się myli.'));
  const d=el('div','pomd'),z=el('button','big','Wróć do lekcji');z.type='button';z.onclick=()=>dlg.close();d.append(z);dlg.append(b,d);dlg.showModal();b.scrollTop=0;h.focus()};
 return{start:x=>{A=x;document.getElementById('czemu').onclick=otworz},ctx:x=>{c={po:false,...x}},odp:x=>{c={...c,...x,po:true}},
- guzik:()=>{const b=el('button','sec','Dlaczego tak?');b.type='button';b.onclick=otworz;return b},_rozbij:z=>rozbij(z)}})();
+ guzik:()=>{const b=el('button','sec','Dlaczego tak?');b.type='button';b.onclick=otworz;return b},_rozbij:z=>rozbij(z),slownik:k=>SL[k]}})();

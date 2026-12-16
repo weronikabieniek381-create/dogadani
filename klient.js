@@ -28,7 +28,7 @@ addEventListener('online',()=>wyslij().catch(()=>{}));
 const doc={set:async d=>{ostatni=d;await wyslij()},onSnapshot(n){const t=setTimeout(()=>n({exists:K.st.ts>0||K.st.done>0,data:()=>K.st,metadata:{fromCache:false}}),0);return()=>clearTimeout(t)}};
 window.claude={use:async n=>n==='db'?{doc:()=>doc}:n==='user'?{id:async()=>kod}:null};
 const w=document.getElementById('widzi');if(w)w.textContent='Uczy się: '+K.imie+'. Postępy i odpowiedzi widzi też '+(window.FIREBASE.imie||'administratorka strony')+'.';
-const z=document.getElementById('inny');if(z&&os.kursy.length>1){z.href='index.html?k='+kod;z.hidden=false}
+const z=document.getElementById('inny');if(z){z.href='profil.html?k='+kod+'&c='+K.kurs;z.hidden=false}
 /* mikrofon: działa na stronie z https w Chrome, Edge i Safari */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sl=null;
 K.cicho=()=>{if(sl)try{sl.abort()}catch(e){}};

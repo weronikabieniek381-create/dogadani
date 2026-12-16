@@ -20,6 +20,13 @@ service cloud.firestore {
         && n.odp is list && n.odp.size() <= 60;
     }
 
+    function moje() {
+      let n = request.resource.data;
+      return n.keys().hasOnly(['lista', 'ost'])
+        && n.lista is list && n.lista.size() <= 600
+        && n.ost is int;
+    }
+
     // Dane osoby otwiera tylko ten, kto zna jej 12-znakowy kod. Listy osób nie widzi nikt poza administratorem.
     match /osoby/{kod} {
       allow get: if true;
@@ -29,6 +36,14 @@ service cloud.firestore {
         allow get: if true;
         allow list, create, delete: if admin();
         allow update: if admin() || postep();
+      }
+
+      // Własne fiszki, zeszyt i profil: zapisuje je tylko ten, kto zna kod istniejącej osoby.
+      match /moje/{co} {
+        allow get: if true;
+        allow list, delete: if admin();
+        allow create, update: if admin() || (co in ['fiszki', 'zeszyt', 'profil'] && moje()
+          && exists(/databases/$(database)/documents/osoby/$(kod)));
       }
     }
   }

@@ -1,0 +1,10 @@
+@font-face{font-family:"Berkshire Swash";src:url(berkshire-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Berkshire Swash";src:url(berkshire.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--bg:light-dark(#fff,#230b0c);--ink:light-dark(#3a0d12,#fff2e6);--mut:light-dark(#7a4a45,#e5bfae);--line:light-dark(#f0dccb,#5a2c28);--soft:light-dark(#fff3dd,#3b1716);--blue:#bf1329;--link:light-dark(#a80f23,#ffb59b);--yel:#f9b81f}
+h1,h2,h3,.card strong,.word strong{font-family:"Berkshire Swash",Georgia,serif!important}
+header{background:#f9b81f;color:#3a0d12}header .big{background:#bf1329;color:#fff}#sync,#widzi,#inny{color:#5b1a12!important}:focus-visible{outline-color:#e0701a}
+#wall{display:block;background:#f9b81f;border:0;overflow:hidden}
+#wall svg,.fin svg{display:block;width:100%;max-width:640px;margin:auto;aspect-ratio:auto;background:none;overflow:visible}
+.fin{width:100%!important;background:#f9b81f!important;border:0!important;border-radius:14px;overflow:hidden}
+/* grochy jak na sukni flamenco */
+.word,.card{position:relative;overflow:hidden;padding-bottom:50px!important}.word::after,.card::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:radial-gradient(circle,#fff 4.5px,transparent 5px) 0 0/26px 26px #8f0c1d}

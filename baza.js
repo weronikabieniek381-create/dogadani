@@ -14,7 +14,7 @@ const api=async(url,o={},token)=>{const c=new AbortController(),t=setTimeout(()=
 const sc=p=>U+'/'+p.split('/').map(encodeURIComponent).join('/');
 return{gotowe,api,
  get:async(p,t)=>{try{return dok(await api(sc(p),{},t))}catch(e){if(e.status===404)return null;throw e}},
- put:async(p,d,ut,t)=>dok(await api(sc(p)+(ut?'?currentDocument.updateTime='+encodeURIComponent(ut):''),{method:'PATCH',body:JSON.stringify({fields:pola(d)})},t)),
+ put:async(p,d,ut,t)=>dok(await api(sc(p)+(ut===false?'?currentDocument.exists=false':ut?'?currentDocument.updateTime='+encodeURIComponent(ut):''),{method:'PATCH',body:JSON.stringify({fields:pola(d)})},t)),
  list:async(p,t)=>{let a=[],n='';do{const j=await api(sc(p)+'?pageSize=100'+(n?'&pageToken='+encodeURIComponent(n):''),{},t);a=a.concat((j.documents||[]).map(dok));n=j.nextPageToken||''}while(n);return a},
  /* kilka zmian naraz: albo wszystkie, albo żadna */
  commit:(w,t)=>api(U+':commit',{method:'POST',body:JSON.stringify({writes:w.map(([p,d])=>d?{update:{name:R+'/'+p,fields:pola(d)}}:{delete:R+'/'+p})})},t)}})();
@@ -30,3 +30,10 @@ const dopisz=(u,st,odp)=>{const n=JSON.parse(JSON.stringify(u)),t=Math.floor(Dat
  for(const e of odp){const q=s(e.q,160);if(!q)continue;x[e.ok?'ok':'zle']++;n.odp.unshift({t:e.t||t,l:e.l|0,k:s(e.k,12),q,a:s(e.a,300),c:s(e.c,200),ok:!!e.ok});
   const i=n.bledy.findIndex(b=>b.q===q),b=i<0?null:n.bledy.splice(i,1)[0];if(!e.ok)n.bledy.push({q,c:s(e.c,200),n:(b?b.n:0)+1});else if(b&&b.n>1)n.bledy.push({...b,n:b.n-1})}
  n.odp=n.odp.slice(0,60);n.bledy=n.bledy.slice(-80);n.dni[z]=x;n.dni=Object.fromEntries(Object.entries(n.dni).sort().slice(-90));return n};
+/* prywatne rzeczy osoby: fiszki, zeszyt, profil. Zmiana nakładana jest zawsze na najnowszą wersję. */
+const MOJE=kod=>{const p=co=>'osoby/'+kod+'/moje/'+co;return{
+ get:async co=>{const d=await FS.get(p(co));return d&&Array.isArray(d.d.lista)?d.d.lista:[]},
+ zmien:async(co,fn)=>{for(let i=0;;i++){const d=await FS.get(p(co)),l=fn(d&&Array.isArray(d.d.lista)?d.d.lista:[]);if(l.length>600||JSON.stringify(l).length>600000)throw Object.assign(new Error('duzo'),{kod:'DUZO'});
+  try{await FS.put(p(co),{lista:l,ost:Math.floor(Date.now()/1000)},d?d.ut:false);return l}catch(e){if(i>2||![400,409,412].includes(e.status))throw e}}}}};
+const noweId=()=>nowyKod().slice(0,8)+Date.now().toString(36);
+const bladZapisu=e=>e&&e.kod==='DUZO'?'Miejsce się skończyło. Usuń coś starego i spróbuj ponownie.':e&&e.status===403?'Ta funkcja nie jest jeszcze włączona. Administratorka musi wkleić nowe reguły w Firebase.':'Nie udało się zapisać. Sprawdź internet i spróbuj ponownie.';
