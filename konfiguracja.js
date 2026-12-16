@@ -6,4 +6,3 @@ window.FIREBASE = {
   projectId: "tryitout-a1f1b",
   imie: "administratorka strony"
 }; // tak podpisze się informacja „postępy widzi też …”
-};
