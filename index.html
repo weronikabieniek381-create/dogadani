@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>doGADAni</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="ikona.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="styl.css"></head>
+<body class="start"><main id="m"><h1 id="h" class="logo">do<span class="gada">GADA</span>ni</h1><p id="o">Krótkie lekcje angielskiego i hiszpańskiego, bez pośpiechu. Wpisz swój kod, aby zacząć.</p>
+<p class="blad" id="b" role="alert" hidden></p>
+<form id="f"><label for="k">Twój kod</label><input id="k" name="k" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"><button class="big">Zaczynamy</button></form>
+<p class="maly" id="l">Masz osobisty link? Wystarczy go otworzyć, kod nie jest potrzebny.</p></main>
+<script src="konfiguracja.js"></script><script src="baza.js"></script><script>{
+const $=i=>document.getElementById(i),blad=m=>{$('b').textContent=m;$('b').hidden=!m};
+const wejdz=async k=>{blad('');if(!FS.gotowe)return blad('Strona nie jest jeszcze połączona z bazą. Uzupełnij plik konfiguracja.js.');
+ const kod=czystyKod(k);if(kod.length!==12)return blad('Kod ma 12 znaków. Sprawdź go i wpisz jeszcze raz.');let o;
+ try{o=await FS.get('osoby/'+kod)}catch(e){return blad('Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}
+ if(!o)return blad('Ten kod nie pasuje. Sprawdź go i wpisz jeszcze raz.');const ks=o.d.kursy.filter(x=>PLIKI[x]);
+ if(ks.length===1)return location.replace(PLIKI[ks[0]]+'?k='+kod);
+ $('h').textContent='Dzień dobry, '+o.d.imie;$('o').textContent='Czego się dziś uczymy?';$('f').hidden=$('l').hidden=true;
+ ks.forEach(x=>{const a=document.createElement('a');a.className='big';a.href=PLIKI[x]+'?k='+kod;a.textContent=KURSY[x];$('m').append(a)})};
+$('f').onsubmit=e=>{e.preventDefault();wejdz($('k').value)};
+const k=new URLSearchParams(location.search).get('k');if(k){$('k').value=k;wejdz(k)}
+}</script></body></html>

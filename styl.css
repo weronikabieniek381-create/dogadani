@@ -1,0 +1,24 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0c10);--ink:light-dark(#2b1216,#fff3f0);--mut:light-dark(#6b4a50,#dcbcc0);--line:light-dark(#e6d3d3,#56303a);--soft:light-dark(#fbf0ee,#35181f);--red:#8c1f30;--link:light-dark(#8c1f30,#ffb9bf);--yel:#f6c65b;--ok:light-dark(#0b6b45,#7fe0b1);--bad:light-dark(#a14300,#ffbe8a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h3{font-size:18px;margin:0 0 8px}p{margin:0}a{color:var(--link)}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:10px}button{cursor:pointer;border:2px solid var(--line);background:none;color:var(--link);font-weight:600;padding:8px 16px}
+input,select{border:2px solid var(--line);background:var(--bg);padding:8px 12px;width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--red)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}label{font-weight:600}
+.big{display:block;width:100%;background:var(--yel);color:#2b1216;border:0;border-radius:12px;font-weight:700;padding:16px;text-align:center;text-decoration:none;font-size:20px}
+.blad:empty{display:none}.blad{background:var(--soft);color:var(--bad);font-weight:600;padding:12px 14px;border-radius:10px}.maly,.mut{color:var(--mut);font-size:15px}
+.start{background:var(--red);color:#fff;min-height:100dvh;display:grid;place-items:center;font-size:20px}.start main{width:min(440px,100%);padding:32px 20px;display:grid;gap:18px}.start h1{font-size:42px}.start form{display:grid;gap:12px}.start input{background:#fff;color:#2b1216;border:0;font-size:22px;min-height:58px}.start .maly{color:#ffe3e3}
+.in{max-width:1080px;margin:auto;padding-inline:18px}
+header.g{background:var(--red);color:#fff}header.g .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:20px}header.g h1{font-size:34px}header.g button{color:#fff;border-color:#c9707c}
+.info{background:var(--yel);color:#2b1216;font-weight:600}.info .in{padding-block:12px}
+.os{padding-block:28px;border-bottom:1px solid var(--line)}.os>h2{font-size:30px}.gl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.kurs{margin-top:20px}.kurs h3{font-size:21px}.kafle{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-block:12px}.kafle i{aspect-ratio:1;border-radius:3px;background:var(--soft);border:1px solid var(--line)}.kafle .d{background:var(--red);border-color:var(--red)}.kafle .t{background:var(--yel);border-color:var(--yel)}@media(max-width:640px){.kafle{grid-template-columns:repeat(12,1fr)}}
+.liczby{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-block:16px}.liczby b{display:block;font:400 28px/1.15 "Yeseva One",Georgia,serif}.liczby span{color:var(--mut);font-size:15px}
+.dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 36px;margin-top:20px}
+.dni{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:130px}.dni div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}.dni i{display:block;background:var(--red);border-radius:3px 3px 0 0}
+@media(prefers-color-scheme:dark){.dni i,.kafle .d{background:#d4596b}}
+ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}li .mut{display:block}.ok{color:var(--ok);font-weight:700}.zle{color:var(--bad);font-weight:700}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}.akcje{display:grid;gap:14px;padding-block:10px}.akcje form,.rzad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.akcje select{width:auto;max-width:100%}
+.nowa{display:grid;gap:14px;max-width:520px;padding-block:28px 60px}.nowa label.c{display:flex;gap:10px;align-items:center}.link{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px}.link code{overflow-wrap:anywhere;font-size:15px}
+.kroki{display:grid;gap:12px;padding-block:28px}.kroki h2{font-size:28px}pre{background:var(--soft);border-radius:10px;padding:14px;overflow:auto;max-height:340px;font-size:14px;margin:0}
+.stan{font-weight:600;padding-top:16px}.zajety{opacity:.6;pointer-events:none}[hidden]{display:none!important}
+.gada{color:var(--yel)}.start .logo{font-size:54px}

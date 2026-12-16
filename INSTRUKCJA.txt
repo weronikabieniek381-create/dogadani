@@ -1,0 +1,51 @@
+doGADAni: GitHub + Firebase, krok po kroku
+Najwygodniej zrobić to na komputerze. Nazwy przycisków mogą się trochę różnić, bo serwisy je zmieniają.
+
+KROK 1. Projekt w Firebase
+  Wejdź na https://console.firebase.google.com, zaloguj się kontem Google i utwórz projekt
+  (np. "dogadani"). Google Analytics i Gemini możesz wyłączyć. Zostań przy darmowym planie Spark.
+
+KROK 2. Dane do połączenia
+  W projekcie: koło zębate, Ustawienia projektu (Project settings), sekcja Twoje aplikacje,
+  ikona </> (Web). Wpisz dowolną nazwę i zarejestruj. NIE zaznaczaj Firebase Hosting.
+  Zobaczysz fragment kodu. Potrzebne są z niego tylko dwie wartości: apiKey oraz projectId.
+
+KROK 3. Twoje konto administratora
+  Authentication, Rozpocznij (Get started), zakładka Sign-in method: włącz "Email/Password".
+  Potem zakładka Users, Add user: wpisz swój e-mail i mocne hasło, inne niż do poczty.
+  Rodziców tu NIE dodawaj. Oni dostaną linki.
+
+KROK 4. Baza danych
+  Firestore Database, Utwórz bazę (Create database). Wersja Standard, nazwa (default),
+  lokalizacja w Europie, np. eur3. Wybierz tryb PRODUKCYJNY (production mode), nie testowy.
+
+KROK 5. Plik konfiguracja.js
+  Otwórz go w Notatniku i wklej apiKey oraz projectId między cudzysłowy zamiast WKLEJ_TUTAJ.
+  W polu imie możesz wpisać swoje imię. Zapisz.
+
+KROK 6. GitHub
+  a) Na https://github.com utwórz nowe repozytorium (New repository), np. "dogadani", typu Public.
+  b) Kliknij "uploading an existing file" i przeciągnij WSZYSTKIE PLIKI z tego folderu
+     (same pliki, nie folder). Kliknij Commit changes.
+  c) Settings, Pages. W "Build and deployment" wybierz Deploy from a branch,
+     gałąź main, folder / (root), Save.
+  d) Po kilku minutach strona działa pod adresem https://TWOJA-NAZWA.github.io/dogadani/
+
+KROK 7. Panel i zabezpieczenia
+  Otwórz https://TWOJA-NAZWA.github.io/dogadani/admin.html i zaloguj się danymi z kroku 3.
+  Panel pokaże gotowe reguły z wpisanym twoim kontem. Skopiuj je, wklej w Firebase
+  (Firestore Database, zakładka Rules) zamiast starych i kliknij Publish.
+  Wróć do panelu i kliknij "Gotowe, sprawdź". Musi pojawić się napis "Zabezpieczenia działają".
+  Dopóki go nie ma, nie dodawaj osób.
+
+KROK 8. Rodzice
+  Dodaj osobę, skopiuj link i wyślij. Na telefonie: menu przeglądarki, "Dodaj do ekranu głównego".
+
+WARTO WIEDZIEĆ
+- GitHub może przysłać ostrzeżenie o kluczu Google API w konfiguracja.js. Ten klucz w Firebase
+  jest jawny z założenia. Danych pilnują reguły z kroku 7 i twoje hasło.
+- Nigdy nie wrzucaj na GitHub hasła ani pliku "service account" z Firebase.
+- Osobisty link działa jak klucz. Gdy trafi w złe ręce, w panelu kliknij "Nowy link".
+- Zmieniasz coś w plikach? Wgraj je ponownie tak samo. Postępy są w Firebase i nie znikną.
+- Mikrofon i głos zależą od przeglądarki i telefonu. Jeśli nie słychać wymowy, doinstaluj
+  w telefonie głos angielski lub hiszpański (ustawienia syntezy mowy).

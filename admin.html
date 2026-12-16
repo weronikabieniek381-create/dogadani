@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>doGADAni: panel</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="ikona.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="styl.css"></head>
+<body>
+<div class="start" id="log" hidden><main><h1 class="logo">do<span class="gada">GADA</span>ni</h1><p>Panel administratora</p><p class="blad" id="lb" role="alert" hidden></p>
+<form id="lf"><label for="em">E-mail</label><input id="em" type="email" required autocomplete="username"><label for="ha">Hasło</label><input id="ha" type="password" required autocomplete="current-password"><button class="big">Zaloguj</button></form><button type="button" id="zap" style="color:#fff;border:0">Nie pamiętam hasła</button></main></div>
+<div id="reg" class="in kroki" hidden><h2>Jeszcze jeden krok: zabezpiecz bazę</h2><p class="blad" id="rb" role="alert"></p>
+<p>1. Skopiuj poniższe reguły. Twoje konto jest już w nich wpisane.</p><button type="button" class="big" id="rk">Kopiuj reguły</button><pre id="rt"></pre>
+<p>2. W Firebase otwórz Firestore Database, zakładka Reguły (Rules). Usuń wszystko, wklej skopiowany tekst i kliknij Opublikuj (Publish).</p><p>3. Odczekaj minutę i wróć tutaj.</p><button type="button" class="big" id="rsp">Gotowe, sprawdź</button></div>
+<div id="pan" hidden><header class="g"><div class="in"><h1 class="logo">do<span class="gada">GADA</span>ni</h1><div class="rzad"><button type="button" id="ods">Odśwież</button><button type="button" id="wyl">Wyloguj</button></div></div></header>
+<div class="info" id="info" role="status" hidden><div class="in" id="infot"></div></div>
+<main class="in"><p class="mut stan" id="stan" role="status"></p><div id="lista"></div>
+<form class="nowa" id="nf"><h2>Dodaj osobę</h2><label for="ni">Imię</label><input id="ni" required maxlength="40" placeholder="np. Mama"><label class="c"><input type="checkbox" id="cen" checked> Angielski</label><label class="c"><input type="checkbox" id="ces"> Hiszpański</label><button class="big">Dodaj</button></form></main></div>
+<script src="konfiguracja.js"></script><script src="baza.js"></script><script src="lekcje.js"></script><script src="admin.js"></script></body></html>

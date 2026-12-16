@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Tylko to jedno konto jest administratorem.
+    function admin() {
+      return request.auth != null && request.auth.uid == 'TUTAJ_UID';
+    }
+
+    // Uczeń może dopisywać postęp, ale nie może go cofnąć ani zmienić układu danych.
+    function postep() {
+      let n = request.resource.data;
+      let s = resource.data;
+      return n.keys().hasOnly(['epoka', 'st', 'ost', 'dni', 'bledy', 'odp'])
+        && n.epoka == s.epoka
+        && n.st is map && n.st.done is int && n.st.done >= s.st.done && n.st.done <= 24
+        && n.ost is int
+        && n.dni is map && n.dni.size() <= 90
+        && n.bledy is list && n.bledy.size() <= 80
+        && n.odp is list && n.odp.size() <= 60;
+    }
+
+    // Dane osoby otwiera tylko ten, kto zna jej 12-znakowy kod. Listy osób nie widzi nikt poza administratorem.
+    match /osoby/{kod} {
+      allow get: if true;
+      allow list, create, update, delete: if admin();
+
+      match /kursy/{kurs} {
+        allow get: if true;
+        allow list, create, delete: if admin();
+        allow update: if admin() || postep();
+      }
+    }
+  }
+}
